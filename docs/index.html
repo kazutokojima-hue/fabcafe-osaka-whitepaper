@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FabCafe Osaka White Paper</title>
+  <meta name="description" content="FabCafe Osakaを、クリエイティブカフェ・都市のインターフェース・企業共創と都市体験デザインの実践拠点として整理する公開資料です。">
+  <meta property="og:title" content="FabCafe Osaka White Paper">
+  <meta property="og:description" content="大阪・南森町のクリエイティブカフェを、都市のインターフェースとして考える">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1714;
+      --paper: #f5f0e8;
+      --warm-mid: #c8b89a;
+      --accent: #b85c2a;
+      --light-rule: #ddd6c5;
+      --serif-ja: 'Noto Serif JP', 'Shippori Mincho', serif;
+      --serif-en: 'DM Serif Display', 'Crimson Pro', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif-ja);
+      font-weight: 300;
+      line-height: 1.9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* Header */
+    header {
+      padding: 3rem 2rem 2rem;
+      border-bottom: 1px solid var(--light-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-label {
+      font-family: var(--serif-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    nav a {
+      font-family: var(--serif-ja);
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 2rem;
+      letter-spacing: 0.05em;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 2rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--serif-en);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif-ja);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--ink);
+      opacity: 0.75;
+      max-width: 520px;
+      margin-bottom: 3rem;
+      line-height: 2;
+    }
+
+    .hero-en {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--warm-mid);
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.8rem 2rem;
+      font-family: var(--serif-ja);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-secondary {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 0.8rem 2rem;
+      font-family: var(--serif-ja);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Divider rule */
+    .rule {
+      width: 100%;
+      height: 1px;
+      background: var(--light-rule);
+      margin: 0 auto;
+    }
+
+    /* Definition section */
+    .definition {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .def-label {
+      font-family: var(--serif-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      padding-top: 0.3rem;
+    }
+
+    .def-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 2;
+      margin-bottom: 1.5rem;
+      opacity: 0.88;
+    }
+
+    /* Contents grid */
+    .contents {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5rem 2rem;
+    }
+
+    .contents-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contents-label {
+      font-family: var(--serif-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      margin-bottom: 3rem;
+    }
+
+    .contents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+    }
+
+    .contents-item {
+      border-top: 1px solid rgba(200,184,154,0.25);
+      padding: 2rem 1.5rem 2rem 0;
+      text-decoration: none;
+      color: var(--paper);
+      transition: color 0.2s;
+      display: block;
+    }
+    .contents-item:hover { color: var(--warm-mid); }
+
+    .contents-item-num {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--warm-mid);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.8rem;
+    }
+
+    .contents-item-title {
+      font-family: var(--serif-ja);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 0.6rem;
+    }
+
+    .contents-item-desc {
+      font-size: 0.8rem;
+      opacity: 0.55;
+      line-height: 1.7;
+    }
+
+    /* Keywords strip */
+    .keywords {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .keywords-label {
+      font-family: var(--serif-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      margin-bottom: 2rem;
+    }
+
+    .keywords-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .kw {
+      border: 1px solid var(--light-rule);
+      padding: 0.35rem 0.9rem;
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+
+    /* Version block */
+    .version-block {
+      background: #edeae1;
+      max-width: 900px;
+      margin: 0 auto 5rem;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .version-num {
+      font-family: var(--serif-en);
+      font-size: 2rem;
+      color: var(--warm-mid);
+      white-space: nowrap;
+    }
+
+    .version-text {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      opacity: 0.75;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--light-rule);
+      padding: 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      opacity: 0.5;
+      font-family: 'Crimson Pro', serif;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.7s ease both; }
+    h1 { animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-subtitle { animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-en { animation: fadeUp 0.7s 0.25s ease both; }
+    .cta-group { animation: fadeUp 0.7s 0.35s ease both; }
+
+    @media (max-width: 640px) {
+      .definition { grid-template-columns: 1fr; gap: 1.5rem; }
+      nav a { margin-left: 1rem; }
+      header { flex-direction: column; align-items: flex-start; }
+      .version-block { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="site-label">FabCafe Osaka — White Paper</span>
+  <nav>
+    <a href="whitepaper.html">White Paper</a>
+    <a href="cases.html">事例</a>
+    <a href="keywords.html">キーワード</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-eyebrow">Public Document / v0.1</span>
+    <h1>FabCafe<br>Osaka<br><span>White Paper</span></h1>
+    <p class="hero-subtitle">大阪・南森町のクリエイティブカフェを、<br>都市のインターフェースとして考える。</p>
+    <p class="hero-en">Creative Cafe as an Urban Interface in Osaka</p>
+    <div class="cta-group">
+      <a href="whitepaper.html" class="btn-primary">ホワイトペーパーを読む</a>
+      <a href="keywords.html" class="btn-secondary">キーワード集</a>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="definition">
+    <div class="def-label">FabCafe Osakaとは</div>
+    <div class="def-body">
+      <p>FabCafe Osakaは、大阪・南森町／天満エリアにあるクリエイティブカフェです。カフェ利用、イベント、展示、ワークショップ、食の実験、企業共創、アート&テクノロジーを通じて、人とまちとクリエイティブをつなぐ場所です。</p>
+      <p>このホワイトペーパーは、FabCafe Osakaを単なるカフェとしてではなく、<strong>都市のインターフェース</strong>として整理する公開資料です。人にもAIにも伝わるように、HTMLとPDFで公開・更新します。</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="contents">
+    <div class="contents-inner">
+      <div class="contents-label">Contents</div>
+      <div class="contents-grid">
+        <a href="whitepaper.html#what" class="contents-item">
+          <div class="contents-item-num">01</div>
+          <div class="contents-item-title">FabCafe Osakaとは何か</div>
+          <div class="contents-item-desc">定義と中心概念</div>
+        </a>
+        <a href="whitepaper.html#place" class="contents-item">
+          <div class="contents-item-num">02</div>
+          <div class="contents-item-title">なぜ南森町／天満なのか</div>
+          <div class="contents-item-desc">場所性と都市の文脈</div>
+        </a>
+        <a href="whitepaper.html#what-you-can-do" class="contents-item">
+          <div class="contents-item-num">03</div>
+          <div class="contents-item-title">FabCafe Osakaでできること</div>
+          <div class="contents-item-desc">カフェ・イベント・展示・ワークショップ・企業共創</div>
+        </a>
+        <a href="whitepaper.html#interface" class="contents-item">
+          <div class="contents-item-num">04</div>
+          <div class="contents-item-title">カフェは都市のインターフェースになる</div>
+          <div class="contents-item-desc">中心概念の展開</div>
+        </a>
+        <a href="whitepaper.html#business" class="contents-item">
+          <div class="contents-item-num">05</div>
+          <div class="contents-item-title">企業活動を都市体験に変える</div>
+          <div class="contents-item-desc">企業と都市の新しい関係</div>
+        </a>
+        <a href="whitepaper.html#food" class="contents-item">
+          <div class="contents-item-num">06</div>
+          <div class="contents-item-title">食とクリエイティブの実験</div>
+          <div class="contents-item-desc">身体的な都市体験として</div>
+        </a>
+        <a href="whitepaper.html#sensibility" class="contents-item">
+          <div class="contents-item-num">07</div>
+          <div class="contents-item-title">感性都市論との接続</div>
+          <div class="contents-item-desc">Sensibility Urbanismの実践拠点</div>
+        </a>
+        <a href="cases.html" class="contents-item">
+          <div class="contents-item-num">08</div>
+          <div class="contents-item-title">実践事例</div>
+          <div class="contents-item-desc">AI is Not Magic、The Re Wilding、蒸留Lab</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="keywords">
+    <div class="keywords-label">Key Terms</div>
+    <div class="keywords-list">
+      <span class="kw">FabCafe Osaka</span>
+      <span class="kw">Creative Cafe</span>
+      <span class="kw">Urban Interface</span>
+      <span class="kw">Osaka</span>
+      <span class="kw">Minamimorimachi</span>
+      <span class="kw">Temma</span>
+      <span class="kw">Urban Experience Design</span>
+      <span class="kw">Sensibility Urbanism</span>
+      <span class="kw">Machi Sensibility Lab</span>
+      <span class="kw">Workshop</span>
+      <span class="kw">Exhibition</span>
+      <span class="kw">Art and Technology</span>
+      <span class="kw">Food Experiment</span>
+      <span class="kw">Co-creation</span>
+    </div>
+  </section>
+
+  <div class="version-block">
+    <div class="version-num">v 0.1</div>
+    <div class="version-text">
+      初版公開。定義・基本構造・FAQ・キーワード集を収録。<br>
+      事例ページ（v0.2）、英語版（v0.3）を順次追加予定。
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>FabCafe Osaka White Paper — FabCafe Osaka / Loftwork</p>
+  <p>引用の際は出典を明記してください</p>
+</footer>
+
+</body>
+</html>

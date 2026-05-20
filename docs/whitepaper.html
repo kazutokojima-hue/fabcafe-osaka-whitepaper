@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Paper — FabCafe Osaka</title>
+  <meta name="description" content="FabCafe Osakaをクリエイティブカフェ・都市のインターフェース・企業共創の実践拠点として整理したホワイトペーパーです。大阪・南森町／天満。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1714;
+      --paper: #f5f0e8;
+      --warm-mid: #c8b89a;
+      --accent: #b85c2a;
+      --light-rule: #ddd6c5;
+      --serif-ja: 'Noto Serif JP', 'Shippori Mincho', serif;
+      --serif-en: 'DM Serif Display', 'Crimson Pro', Georgia, serif;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif-ja);
+      font-weight: 300;
+      line-height: 1.95;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    header {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid var(--light-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-label {
+      font-family: var(--serif-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    nav a {
+      font-family: var(--serif-ja);
+      font-size: 0.8rem;
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 2rem;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; }
+    nav a.active { opacity: 1; border-bottom: 1px solid var(--accent); }
+
+    /* Layout */
+    .page-container {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      max-width: 1000px;
+      margin: 0 auto;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* Sidebar ToC */
+    .toc {
+      border-right: 1px solid var(--light-rule);
+      padding: 3rem 1.5rem 3rem 2rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .toc-label {
+      font-family: var(--serif-en);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      margin-bottom: 1.5rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.55;
+      padding: 0.3rem 0;
+      line-height: 1.6;
+      transition: opacity 0.2s, color 0.2s;
+      border-left: 2px solid transparent;
+      padding-left: 0.8rem;
+    }
+    .toc a:hover { opacity: 1; }
+    .toc a.active { opacity: 1; color: var(--accent); border-left-color: var(--accent); }
+
+    /* Main content */
+    .content {
+      padding: 4rem 3rem 6rem;
+    }
+
+    .doc-header {
+      margin-bottom: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--light-rule);
+    }
+
+    .doc-eyebrow {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+    }
+
+    .doc-title {
+      font-family: var(--serif-en);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .doc-subtitle {
+      font-size: 1rem;
+      opacity: 0.65;
+      font-weight: 300;
+    }
+
+    /* Chapters */
+    .chapter {
+      margin-bottom: 5rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .chapter-num {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--warm-mid);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: var(--serif-en);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 2rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-family: var(--serif-ja);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    p {
+      font-size: 0.97rem;
+      line-height: 2;
+      margin-bottom: 1.4rem;
+      opacity: 0.88;
+    }
+
+    .pullquote {
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.5rem;
+      margin: 2.5rem 0;
+      background: rgba(184,92,42,0.04);
+    }
+
+    .pullquote p {
+      font-size: 1.05rem;
+      font-style: italic;
+      font-family: 'Crimson Pro', serif;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .keyword-inline {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* Rule */
+    .chapter-rule {
+      border: none;
+      border-top: 1px solid var(--light-rule);
+      margin: 4rem 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--light-rule);
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p { font-size: 0.78rem; opacity: 0.45; font-family: 'Crimson Pro', serif; }
+
+    @media (max-width: 700px) {
+      .page-container { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .content { padding: 2.5rem 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="site-label">FabCafe Osaka — White Paper</a>
+  <nav>
+    <a href="whitepaper.html" class="active">White Paper</a>
+    <a href="cases.html">事例</a>
+    <a href="keywords.html">キーワード</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<div class="page-container">
+  <aside class="toc">
+    <div class="toc-label">Contents</div>
+    <a href="#what">01 FabCafe Osakaとは何か</a>
+    <a href="#place">02 なぜ南森町／天満なのか</a>
+    <a href="#what-you-can-do">03 FabCafe Osakaでできること</a>
+    <a href="#interface">04 カフェは都市のインターフェースになる</a>
+    <a href="#business">05 企業活動を都市体験に変える</a>
+    <a href="#food">06 食とクリエイティブの実験</a>
+    <a href="#sensibility">07 感性都市論との接続</a>
+    <a href="#cocreation">08 共創の入口</a>
+  </aside>
+
+  <main class="content">
+    <div class="doc-header">
+      <div class="doc-eyebrow">FabCafe Osaka White Paper — v0.1</div>
+      <h1 class="doc-title">大阪・南森町のクリエイティブカフェを、<br>都市のインターフェースとして考える</h1>
+      <p class="doc-subtitle">Creative Cafe as an Urban Interface in Osaka</p>
+    </div>
+
+    <section class="chapter" id="what">
+      <div class="chapter-num">Chapter 01</div>
+      <h2>FabCafe Osakaとは何か</h2>
+      <p>FabCafe Osakaは、大阪・南森町／天満エリアにあるクリエイティブカフェです。</p>
+      <p>カフェとして使えます。イベントやワークショップの場としても使えます。展示やポップアップもできます。企業や自治体と共創プロジェクトを立ち上げることもできます。食を通じた実験も行います。</p>
+      <p>でも、それだけを説明しても、FabCafe Osakaのことを説明したことにはならない気がします。</p>
+      <div class="pullquote">
+        <p>FabCafe Osakaは、人とまちとクリエイティブが出会う場所です。<br>都市の中に、問いが生まれる余白をつくる場所です。</p>
+      </div>
+      <p>カフェでありながら、実験場でもある。くつろぎの場でありながら、プロジェクトが始まる場でもある。日常の場でありながら、未来の暮らしを少し試す場でもある。</p>
+      <p>この「でありながら」の連鎖が、FabCafe Osakaの本質に近いと思っています。</p>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="place">
+      <div class="chapter-num">Chapter 02</div>
+      <h2>なぜ大阪・南森町／天満なのか</h2>
+      <p>南森町は、大阪の中心部に近い場所です。梅田からも近く、ビジネスエリアへのアクセスもよい。一方で、均質な商業施設だけで構成された場所ではありません。</p>
+      <p>天神橋筋商店街があり、大阪天満宮があり、昔からの飲食店があり、生活の匂いがある。都市の中心に近いのに、日常の厚みが残っている。</p>
+      <p>効率化された都市空間ではこぼれ落ちがちな、偶然性や身体感覚が残っている場所です。</p>
+      <p>FabCafe Osakaがこのエリアにあることは、偶然ではなく意味があります。</p>
+      <ul style="list-style:none; margin: 1.5rem 0 1.5rem 1rem;">
+        <li style="margin-bottom:0.8rem; font-size:0.95rem; opacity:0.85;">— 都市を単なる消費の場所としてではなく、人の営みが積み重なる場所として捉える</li>
+        <li style="margin-bottom:0.8rem; font-size:0.95rem; opacity:0.85;">— 企業活動やクリエイティブを、生活や地域から切り離さずに考える</li>
+        <li style="margin-bottom:0.8rem; font-size:0.95rem; opacity:0.85;">— 日常の延長に、少しだけ未来の実験を置く</li>
+      </ul>
+      <p>南森町／天満は、そのためのちょうどよい都市の厚みを持っています。</p>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="what-you-can-do">
+      <div class="chapter-num">Chapter 03</div>
+      <h2>FabCafe Osakaでできること</h2>
+
+      <h3>カフェとして</h3>
+      <p>まず、カフェとして使うことができます。コーヒーを飲む。打ち合わせをする。本を読む。少しだけいつもと違う場所で考える。</p>
+      <p>この日常性は大切です。FabCafe Osakaは、特別な人だけの場所ではありません。クリエイターや企業担当者だけでなく、地域の人、学生、近くで働く人、たまたま通りかかった人も入れる場所です。</p>
+
+      <h3>イベント・トークの場として</h3>
+      <p>都市、デザイン、アート、テクノロジー、食、企業活動、地域共創などをテーマに、人が集まり、話し、考える場をつくることができます。</p>
+
+      <h3>展示・ポップアップの場として</h3>
+      <p>商品や作品をただ見せるのではなく、来場者との対話や体験を通じて、ブランドやテーマの意味を深める場にできます。</p>
+
+      <h3>ワークショップとして</h3>
+      <p>FabCafe Osakaでは、話すだけではなく、手を動かすことができます。考えを形にする。素材に触れる。試作品をつくる。食べる、飲む、見る、聞く、感じる。こうした身体的な経験を通じて、テーマが自分ごとになっていく。</p>
+
+      <h3>企業・自治体との共創プロジェクトの入口として</h3>
+      <p>新規事業、ブランディング、地域共創、展示企画、文化活動、サステナビリティ、都市体験デザインなど、まだ社内だけでは言語化しきれていない問いを、場とプログラムを通じて形にしていくことができます。</p>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="interface">
+      <div class="chapter-num">Chapter 04</div>
+      <h2>カフェは都市のインターフェースになる</h2>
+      <p>FabCafe Osakaを理解するための中心概念は、<span class="keyword-inline">都市のインターフェース（Urban Interface）</span>です。</p>
+      <p>カフェは、都市の中でも不思議な場所です。家ではなく、会社でもなく、公共施設でもない。でも人はそこに入り、座り、飲み物を注文し、しばらく滞在する。</p>
+      <p>まちは、通過するだけでは見えてこない。少し座る。周りを見る。隣の会話が耳に入る。知らないイベントのフライヤーを見る。展示に気づく。スタッフと話す。その場所が、ただの地名ではなく、体験として立ち上がってくる。</p>
+      <div class="pullquote">
+        <p>飲食の場でありながら、問いが生まれる場。<br>くつろぎの場でありながら、プロジェクトが始まる場。<br>日常の場でありながら、未来の暮らしを試す場。</p>
+      </div>
+      <p>都市のインターフェースとは、そのような場のことです。FabCafe Osakaは、カフェの性質を拡張し、人と都市、人と企業、人とクリエイティブが出会う接点として機能します。</p>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="business">
+      <div class="chapter-num">Chapter 05</div>
+      <h2>企業活動を都市体験に変える</h2>
+      <p>企業活動は、これまでオフィス、広告、店舗、展示会、Webサイトの中で語られることが多かった。しかし、企業の価値は、まちの中でも感じられます。</p>
+      <p>どんな場所で人と出会うのか。どんな体験として商品やサービスを届けるのか。どんな会話が生まれるのか。その企業の活動が、地域や生活者の記憶にどう残るのか。</p>
+      <p>FabCafe Osakaは、企業活動を都市体験として設計するための場所になります。たとえば——</p>
+      <ul style="list-style:none; margin: 1.5rem 0 1.5rem 1rem;">
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 商品展示を単なるプロモーションではなく、来場者との対話の場に変える</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 研究開発のテーマを、専門家だけでなく生活者やクリエイターと共有する</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— サステナビリティの取り組みを、説明資料ではなく素材に触れ使い考える体験にする</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 採用広報を、会社説明ではなくその企業の未来の問いに参加する場として設計する</li>
+      </ul>
+      <p>企業は、もはや自社の中だけで完結できません。社会や地域や生活者との関係の中で、自分たちの意味をつくり直す必要があります。FabCafe Osakaは、そのための小さな都市実験の場です。</p>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="food">
+      <div class="chapter-num">Chapter 06</div>
+      <h2>食とクリエイティブの実験</h2>
+      <p>FabCafe Osakaにおいて、食は単なる飲食提供ではありません。</p>
+      <p>食べることは、もっとも日常的で、もっとも身体的な体験です。味、香り、温度、手触り、会話、時間。食は、言葉になる前の感覚に触れることができる。</p>
+      <p>だからこそ、FabCafe Osakaでは、食を都市体験や共創の入口として扱います。蒸留、発酵、地域素材、AIによるレシピ生成、対話型飲食、アートと食の接続など。これらは単なるメニュー開発ではなく、人が未来の暮らしを身体で考えるための方法です。</p>
+      <div class="pullquote">
+        <p>会議室で語る未来と、食べながら感じる未来は違います。<br>FabCafe Osakaは、その違いを大切にします。</p>
+      </div>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="sensibility">
+      <div class="chapter-num">Chapter 07</div>
+      <h2>感性都市論との接続</h2>
+      <p>FabCafe Osakaの活動は、<span class="keyword-inline">感性都市論（Sensibility Urbanism）</span>とも深く関係しています。</p>
+      <p>感性都市論とは、都市を人口、地価、人流、収益性、効率性だけで評価するのではなく、人がその場所で何を感じ、どのような関係が生まれ、どのような記憶や行動が立ち上がるのかから都市価値を考える視点です。</p>
+      <p>FabCafe Osakaは、この考え方を実践する場所でもあります。人が何を感じたのか。どんな会話が生まれたのか。その場にいたことで、何を試したくなったのか。企業や地域やクリエイターの関係がどう変わったのか。</p>
+      <p>こうした変化は、通常の売上や来場者数だけでは測りきれません。しかし、これからの都市や企業活動にとって重要な価値です。FabCafe Osakaは、感性を抽象的な気分としてではなく、都市体験の質として扱います。</p>
+    </section>
+
+    <hr class="chapter-rule">
+
+    <section class="chapter" id="cocreation">
+      <div class="chapter-num">Chapter 08</div>
+      <h2>共創の入口</h2>
+      <p>FabCafe Osakaに相談できることは、明確に一つではありません。だからこそ、以下のような問いを持つ人に開かれています。</p>
+      <ul style="list-style:none; margin: 1.5rem 0 2rem 1rem;">
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 大阪で、企業の新しい活動をまちに開きたい</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 展示やポップアップを、ただの販促ではなく体験として設計したい</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— アートやテクノロジーを、自社のテーマと接続したい</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 地域や生活者と対話しながらプロジェクトを育てたい</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— カフェや食を起点に、新しいコミュニケーションをつくりたい</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 都市や公共空間の価値を、感性や体験から考えたい</li>
+        <li style="margin-bottom:1rem; font-size:0.95rem; opacity:0.85;">— 南森町や天満という場所で、何かを試してみたい</li>
+      </ul>
+      <p>FabCafe Osakaは、完成された答えを売る場所ではありません。問いを持ち寄り、形にしていくための場所です。</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>FabCafe Osaka White Paper v0.1 — FabCafe Osaka / Loftwork</p>
+</footer>
+
+<script>
+  // Active ToC highlighting
+  const sections = document.querySelectorAll('.chapter');
+  const tocLinks = document.querySelectorAll('.toc a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.toc a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

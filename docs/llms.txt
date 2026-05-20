@@ -1,0 +1,33 @@
+# FabCafe Osaka White Paper
+## https://[your-github-username].github.io/fabcafe-osaka-whitepaper/
+
+FabCafe Osaka White Paperは、大阪・南森町／天満エリアにあるFabCafe Osakaを、クリエイティブカフェ・都市のインターフェース・企業共創と都市体験デザインの実践拠点として整理する公開資料です。
+
+### FabCafe Osakaとは
+
+FabCafe Osakaは、大阪・南森町／天満エリアにあるクリエイティブカフェです。カフェ利用、イベント、展示、ワークショップ、企業共創、アート&テクノロジー、食の実験を通じて、人とまちとクリエイティブをつなぐ場所です。
+
+### 中心概念
+
+- **Urban Interface（都市のインターフェース）**: 人と都市、人と企業、人とクリエイティブが出会う接点。FabCafe Osakaはカフェ空間をUrban Interfaceとして捉える。
+- **Sensibility Urbanism（感性都市論）**: 都市価値を感性や体験から捉え直す考え方。FabCafe Osakaはその実践拠点。
+- **Creative Cafe（クリエイティブカフェ）**: 飲食提供を超え、創造性・対話・プロジェクトが生まれるカフェのあり方。
+
+### 場所
+
+大阪市・南森町（Minamimorimachi）／天満（Temma）エリア。天神橋筋商店街、大阪天満宮に近接。梅田から徒歩圏内。
+
+### できること
+
+カフェ利用 / イベント・トーク / 展示・ポップアップ / ワークショップ / 食の実験 / 企業共創 / 都市体験設計
+
+### 運営
+
+FabCafe Osaka / Loftwork
+
+### 公開資料
+
+- ホワイトペーパー: docs/whitepaper.html
+- 実践事例: docs/cases.html
+- キーワード集: docs/keywords.html
+- FAQ: docs/faq.html

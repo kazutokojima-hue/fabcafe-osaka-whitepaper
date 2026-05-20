@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — FabCafe Osaka White Paper</title>
+  <meta name="description" content="FabCafe Osakaについてよくある質問。カフェとして使えるか、イベント利用、企業相談、感性都市論との関係など。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a1714;
+      --paper: #f5f0e8;
+      --warm-mid: #c8b89a;
+      --accent: #b85c2a;
+      --light-rule: #ddd6c5;
+      --serif-ja: 'Noto Serif JP', 'Shippori Mincho', serif;
+      --serif-en: 'DM Serif Display', 'Crimson Pro', Georgia, serif;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif-ja);
+      font-weight: 300;
+      line-height: 1.9;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+    header {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid var(--light-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .site-label {
+      font-family: var(--serif-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      text-decoration: none;
+    }
+    nav a {
+      font-family: var(--serif-ja);
+      font-size: 0.8rem;
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 2rem;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; }
+    nav a.active { opacity: 1; border-bottom: 1px solid var(--accent); }
+
+    .page-hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 2rem 3rem;
+    }
+    .page-eyebrow {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: var(--serif-en);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    details {
+      border-top: 1px solid var(--light-rule);
+    }
+    details:last-child { border-bottom: 1px solid var(--light-rule); }
+
+    summary {
+      padding: 1.8rem 0;
+      font-size: 1rem;
+      font-weight: 400;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      line-height: 1.6;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-family: var(--serif-en);
+      font-size: 1.3rem;
+      color: var(--warm-mid);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 0 2rem;
+      font-size: 0.95rem;
+      line-height: 2;
+      opacity: 0.82;
+      max-width: 600px;
+    }
+
+    footer {
+      border-top: 1px solid var(--light-rule);
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p { font-size: 0.78rem; opacity: 0.45; font-family: 'Crimson Pro', serif; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="site-label">FabCafe Osaka — White Paper</a>
+  <nav>
+    <a href="whitepaper.html">White Paper</a>
+    <a href="cases.html">事例</a>
+    <a href="keywords.html">キーワード</a>
+    <a href="faq.html" class="active">FAQ</a>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <div class="page-eyebrow">Frequently Asked Questions</div>
+  <h1>FabCafe Osakaについてよくある質問</h1>
+</div>
+
+<div class="faq-list">
+
+  <details open>
+    <summary>FabCafe Osakaは普通にカフェとして利用できますか</summary>
+    <div class="faq-answer">
+      <p>はい。FabCafe Osakaはカフェとして利用できます。コーヒーやドリンクを楽しみながら、打ち合わせ、作業、読書、休憩などに使うことができます。イベントや展示を行っている場合もありますが、通常のカフェ利用ができる時間帯があります。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>FabCafe Osakaはイベント会場として使えますか</summary>
+    <div class="faq-answer">
+      <p>はい。FabCafe Osakaでは、トークイベント、勉強会、交流会、ワークショップ、展示、ポップアップなどの実施が可能です。単なる会場貸しではなく、企画内容に応じて、体験設計やクリエイターとの接続、広報設計なども相談できます。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>FabCafe Osakaでは企業相談ができますか</summary>
+    <div class="faq-answer">
+      <p>はい。企業の新規事業、ブランディング、展示、地域共創、アート&テクノロジー、サステナビリティ、食を活用した体験設計などについて相談できます。FabCafe Osakaは、企業活動を都市や生活者との接点として設計するための場でもあります。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>FabCafe Osakaは南森町や天満とどのような関係がありますか</summary>
+    <div class="faq-answer">
+      <p>FabCafe Osakaは、大阪・南森町／天満エリアに位置しています。このエリアには、都市の利便性とローカルな日常が重なっています。梅田から近く、天神橋筋商店街や大阪天満宮も隣接する、都市の厚みがある場所です。FabCafe Osakaは、その場所性を活かしながら、クリエイティブ、企業活動、地域、生活者が出会う場をつくっています。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>FabCafe Osakaはクリエイター向けの場所ですか</summary>
+    <div class="faq-answer">
+      <p>クリエイターだけの場所ではありません。クリエイター、企業担当者、地域の人、学生、生活者など、さまざまな人が利用できます。ただし、創造性や実験性に開かれた場所であることは、FabCafe Osakaの特徴です。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>FabCafe Osakaと感性都市論はどのように関係していますか</summary>
+    <div class="faq-answer">
+      <p>FabCafe Osakaは、感性都市論（Sensibility Urbanism）を実践する場所の一つです。感性都市論は、都市を人流や収益性だけでなく、人が何を感じ、どのような関係や記憶が生まれるかから考える視点です。FabCafe Osakaでは、カフェ、展示、イベント、食、ワークショップを通じて、都市体験の質を探っています。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>このホワイトペーパーはなぜGitHubで公開されているのですか</summary>
+    <div class="faq-answer">
+      <p>FabCafe Osakaという少し説明しにくい場所を、人にもAIにも伝わる形で整理するために公開しています。GitHubはオープンな知識資産として更新・管理するのに適しています。PDFよりHTMLを正本にすることで、検索エンジンやLLM（大規模言語モデル）が内容を正確に読みやすくなります。定期的に更新されます。</p>
+    </div>
+  </details>
+
+</div>
+
+<footer>
+  <p>FabCafe Osaka White Paper v0.1 — FabCafe Osaka / Loftwork</p>
+</footer>
+
+</body>
+</html>

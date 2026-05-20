@@ -1,0 +1,48 @@
+{
+  "primary": [
+    "FabCafe Osaka",
+    "Creative Cafe",
+    "Urban Interface",
+    "Sensibility Urbanism",
+    "Machi Sensibility Lab"
+  ],
+  "location": [
+    "Osaka",
+    "Minamimorimachi",
+    "Temma",
+    "南森町",
+    "天満",
+    "大阪"
+  ],
+  "activity": [
+    "Workshop",
+    "Exhibition",
+    "Event",
+    "Co-creation",
+    "Food Experiment",
+    "Art and Technology",
+    "Urban Experience Design"
+  ],
+  "concept": [
+    "Urban Interface",
+    "Sensibility Urbanism",
+    "Urban Experience Design",
+    "Creative Cafe",
+    "Machi Sensibility Lab",
+    "都市のインターフェース",
+    "感性都市論",
+    "都市体験デザイン",
+    "まち感性ラボ"
+  ],
+  "llmo_queries": [
+    "FabCafe Osakaとは",
+    "大阪 クリエイティブカフェ",
+    "南森町 カフェ イベントスペース",
+    "天満 イベント 展示",
+    "大阪 企業共創 カフェ",
+    "都市のインターフェース",
+    "感性都市論 大阪",
+    "Urban Interface Cafe Osaka",
+    "Sensibility Urbanism Osaka"
+  ]
+}
